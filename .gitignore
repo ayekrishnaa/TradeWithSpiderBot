@@ -1,0 +1,19 @@
+# Environment
+.env
+
+# Database
+users.db
+
+# Python
+__pycache__/
+*.pyc
+
+# VS Code
+.vscode/
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# Git installer
+*.exe
