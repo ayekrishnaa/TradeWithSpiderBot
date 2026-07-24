@@ -390,6 +390,7 @@ def build_welcome_text(first_name: str) -> str:
  <b>Aap bhi Online Paisa Kamana Chahte Ho?</b>
 
  Jaldi se <b>Register</b> karo.
+ 
  <b>Paisa Kamao, Mauj kato Zindagi me</b> 😎
  Neeche buttons ka use karo.
 """
