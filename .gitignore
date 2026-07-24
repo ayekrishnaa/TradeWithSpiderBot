@@ -1,19 +1,19 @@
-# Environment
+# Environment variables
 .env
 
 # Database
 users.db
 
-# Python
+# Python cache
 __pycache__/
 *.pyc
+
+# Virtual environment
+venv/
+.venv/
 
 # VS Code
 .vscode/
 
-# Windows
-Thumbs.db
-Desktop.ini
-
-# Git installer
-*.exe
+# Large installer
+Git-2.55.0.3-64-bit.exe
