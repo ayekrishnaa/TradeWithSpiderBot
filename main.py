@@ -385,14 +385,13 @@ dp.callback_query.middleware(BanCheckMiddleware())
 
 def build_welcome_text(first_name: str) -> str:
     return f"""
-🕷️ <b>Welcome to {first_name} Bhai ❤️</b>
+🕷️ <b>Welcome {first_name} Bhai ❤️</b>
+          Me hoon Spiderman
+ <b>Aap bhi Online Paisa Kamana Chahte Ho?</b>
 
-💰 <b>Online Paisa Kamana Chahte Ho?</b>
-
-✅ Jaldi se <b>Register</b> karo.
-🚀 Apni earning journey aaj hi start karo.
-
-👇 Neeche diye gaye buttons ka use karo.
+ Jaldi se <b>Register</b> karo.
+ <b>Paisa Kamao, Mauj kato Zindagi me</b> 😎
+ Neeche buttons ka use karo.
 """
 
 
@@ -403,7 +402,7 @@ def build_guide_text() -> str:
 Paisa kamana karna bahut easy hai 😄
 
 1️⃣ Sabse pehle <b>Register</b> button pe click karo.
-2️⃣ Apna account complete karo.
+2️⃣ Apna account banao.
 3️⃣ Hamara Telegram Channel join kar lo (optional).
 4️⃣ Daily updates aur support yahi milega.
 
@@ -453,7 +452,7 @@ async def build_profile_text(user) -> str:
 🙋 Name : {user.first_name}
 🆔 User ID : <code>{user.id}</code>
 🌐 Username : {username}
-🎁 Aapke Total Referrals : <b>{referrals}</b>
+🎁 Hamare Total Referrals : <b>{referrals}</b>
 📅 Joined : {joined}
 
 Hamare saath judne ke liye dhanyawad ❤️
