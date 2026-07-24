@@ -386,7 +386,7 @@ dp.callback_query.middleware(BanCheckMiddleware())
 def build_welcome_text(first_name: str) -> str:
     return f"""
 🕷️ <b>Welcome {first_name} Bhai ❤️</b>
-          Me hoon Spiderman
+
  <b>Aap bhi Online Paisa Kamana Chahte Ho?</b>
 
  Jaldi se <b>Register</b> karo.
