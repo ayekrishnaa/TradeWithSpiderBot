@@ -386,7 +386,6 @@ dp.callback_query.middleware(BanCheckMiddleware())
 def build_welcome_text(first_name: str) -> str:
     return (
         f"🕷️ <b>Welcome {first_name} Bhai ❤️</b>\n\n"
-        f"<b>{config.bot_name}</b> mein aapka swagat hai!\n\n"
         "Apna journey start karo aur kamana shuru karo 🚀"
     )
 
@@ -582,21 +581,26 @@ async def cmd_leaderboard(message: Message) -> None:
 
 
 # ---- INLINE MENU NAVIGATION ------------------------------------------------
-# Every sub-page edits the existing message and includes a "Back to Menu"
-# button, giving the bot a proper app-like navigation flow.
+# =============================================================================
+# SECTION 9: INLINE MENU NAVIGATION
+# =============================================================================
 
 @user_router.callback_query(F.data == "nav:guide")
 async def nav_guide(callback: CallbackQuery) -> None:
-    await callback.message.edit_text(
-        build_guide_text(), parse_mode="HTML", reply_markup=back_to_menu_keyboard()
+    await callback.message.answer(
+        build_guide_text(),
+        parse_mode="HTML",
+        reply_markup=back_to_menu_keyboard(),
     )
     await callback.answer()
 
 
 @user_router.callback_query(F.data == "nav:support")
 async def nav_support(callback: CallbackQuery) -> None:
-    await callback.message.edit_text(
-        build_support_text(), parse_mode="HTML", reply_markup=back_to_menu_keyboard()
+    await callback.message.answer(
+        build_support_text(),
+        parse_mode="HTML",
+        reply_markup=back_to_menu_keyboard(),
     )
     await callback.answer()
 
@@ -604,21 +608,33 @@ async def nav_support(callback: CallbackQuery) -> None:
 @user_router.callback_query(F.data == "nav:about")
 async def nav_about(callback: CallbackQuery) -> None:
     text = await build_about_text()
-    await callback.message.edit_text(text, parse_mode="HTML", reply_markup=back_to_menu_keyboard())
+    await callback.message.answer(
+        text,
+        parse_mode="HTML",
+        reply_markup=back_to_menu_keyboard(),
+    )
     await callback.answer()
 
 
 @user_router.callback_query(F.data == "nav:profile")
 async def nav_profile(callback: CallbackQuery) -> None:
     text = await build_profile_text(callback.from_user)
-    await callback.message.edit_text(text, parse_mode="HTML", reply_markup=back_to_menu_keyboard())
+    await callback.message.answer(
+        text,
+        parse_mode="HTML",
+        reply_markup=back_to_menu_keyboard(),
+    )
     await callback.answer()
 
 
 @user_router.callback_query(F.data == "nav:referral")
 async def nav_referral(callback: CallbackQuery) -> None:
     text = await build_referral_text(callback.from_user.id)
-    await callback.message.edit_text(text, parse_mode="HTML", reply_markup=back_to_menu_keyboard())
+    await callback.message.answer(
+        text,
+        parse_mode="HTML",
+        reply_markup=back_to_menu_keyboard(),
+    )
     await callback.answer()
 
 
@@ -626,25 +642,39 @@ async def nav_referral(callback: CallbackQuery) -> None:
 async def nav_daily_reward(callback: CallbackQuery) -> None:
     claimed = await db.claim_daily_reward(callback.from_user.id)
     text = build_daily_reward_text(claimed)
-    await callback.message.edit_text(text, parse_mode="HTML", reply_markup=back_to_menu_keyboard())
-    await callback.answer("Reward claimed! 🎉" if claimed else "Aaj already claim ho chuka hai.")
+
+    await callback.message.answer(
+        text,
+        parse_mode="HTML",
+        reply_markup=back_to_menu_keyboard(),
+    )
+
+    await callback.answer(
+        "Reward claimed! 🎉" if claimed else "Aaj already claim ho chuka hai."
+    )
 
 
 @user_router.callback_query(F.data == NAV_BACK_TO_MENU)
 async def nav_back_to_menu(callback: CallbackQuery) -> None:
     caption = build_welcome_text(callback.from_user.first_name)
-    try:
-        await callback.message.edit_text(
-            caption, parse_mode="HTML", reply_markup=main_menu_keyboard()
-        )
-    except TelegramAPIError:
-        # The original message was a photo (caption, not plain text),
-        # so edit_text can't apply — edit the caption instead.
-        await callback.message.edit_caption(
-            caption=caption, parse_mode="HTML", reply_markup=main_menu_keyboard()
-        )
-    await callback.answer()
 
+    if os.path.exists(config.welcome_image):
+        photo = FSInputFile(config.welcome_image)
+
+        await callback.message.answer_photo(
+            photo,
+            caption=caption,
+            parse_mode="HTML",
+            reply_markup=main_menu_keyboard(),
+        )
+    else:
+        await callback.message.answer(
+            caption,
+            parse_mode="HTML",
+            reply_markup=main_menu_keyboard(),
+        )
+
+    await callback.answer()
 
 # =============================================================================
 # SECTION 10: ADMIN HANDLERS
