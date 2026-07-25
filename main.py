@@ -44,7 +44,7 @@ class Config:
     database_path: str = "users.db"
     welcome_image: str = "welcome.jpg"
     bot_name: str = "Trade With Spider"
-    register_link: str = "https://trade.equratrade.live/auth/sign-up?inviteCode=EW296757898"
+    register_link: str = "https://trade.equratrade.live/auth/sign-up?inviteCode=EW298370116"
     channel_link: str = "https://t.me/Spiderearningclub"
     support_username: str = "@tradewithspiderman"
     broadcast_delay: float = 0.05  # seconds between sends, avoids Telegram flood limits
